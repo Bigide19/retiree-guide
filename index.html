@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12월 말 퇴사자 가이드</title>
+<meta name="claude:search" content="실업급여, 건강보험, 연금, 내일배움카드 일정을 탭으로 정리한 개인용 안내 페이지입니다. 날짜와 가입 기간을 넣으면 단계별 할 일과 예상 금액이 바뀝니다.">
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1c2126;--sub:#63707c;--line:#e2e6ea;--a:#2563eb;--abg:#e8effd;--g:#0f8a5f;--gbg:#e3f5ee;--w:#b45309;--wbg:#fdf1dc}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1e2227;--ink:#e9ecef;--sub:#9aa5b1;--line:#30363d;--a:#7aa7ff;--abg:#1c2a47;--g:#5fd0a5;--gbg:#173328;--w:#f3b562;--wbg:#3a2d16}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 18px}
+h2{font-size:17px;margin:26px 0 10px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.num b{display:block;font-size:20px;color:var(--a);line-height:1.3}
+.num span{font-size:13px;color:var(--sub)}
+.steps{position:relative;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:0 0 14px 54px}
+.steps li:before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child:before{display:none}
+.n{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--a);color:#fff;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center}
+.g .n{background:var(--g)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.box h3{margin:0 0 2px;font-size:16px}
+.when{display:inline-block;font-size:12px;font-weight:700;color:var(--a);background:var(--abg);border-radius:6px;padding:1px 7px;margin-bottom:4px}
+.g .when{color:var(--g);background:var(--gbg)}
+.box p{margin:2px 0 0;color:var(--sub);font-size:15px}
+.calc{background:var(--gbg);border-radius:12px;padding:14px;text-align:center;font-weight:700;color:var(--g)}
+.calc small{display:block;font-weight:400;color:var(--sub);margin-top:4px;font-size:14px}
+.warn{background:var(--wbg);border-radius:12px;padding:12px 14px}
+.warn ul{margin:0;padding-left:18px}
+.warn li{margin:4px 0}
+.warn b{color:var(--w)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-weight:600;font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:14px}
+tr:last-child td{border-bottom:0}
+td b{color:var(--a)}
+.note{color:var(--sub);font-size:13px;margin:6px 2px 0}
+.form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:block;font-size:13px;color:var(--sub);font-weight:600}
+.form select,.form input{width:100%;margin-top:4px;padding:9px 8px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.form label[hidden]{display:none}
+@media(max-width:420px){.form{grid-template-columns:1fr}}
+#res{margin-top:10px}
+#sched td,#sched th{padding:8px 4px;font-size:14px}
+#sched td:nth-child(4){font-weight:700;color:var(--a)}
+#sched td:last-child{color:var(--sub)}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.qa h3{margin:0 0 4px;font-size:15px}
+.qa p{margin:0;color:var(--sub);font-size:15px}
+.qa b{color:var(--ink)}
+.jobs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+.jobs h3{margin:0 0 8px;font-size:15px}
+.job{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job .t{grid-column:1/-1;font-weight:700;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.job label{font-size:13px;color:var(--sub);font-weight:600}
+.job input[type=date]{width:100%;margin-top:4px;padding:8px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.job .fixed{font-size:13px;color:var(--sub);font-weight:600}
+.job .fixed div{margin-top:4px;padding:8px;color:var(--ink);font-weight:400}
+.job .ck{grid-column:1/-1;display:flex;gap:6px;align-items:center;font-weight:400;color:var(--ink);font-size:14px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+.del{font-size:12px;padding:2px 8px;color:var(--sub)}
+#jobRes table{margin-top:10px}
+#jobRes .ok{color:var(--g);font-weight:700}
+#jobRes .no{color:var(--w);font-weight:700}
+.tip{background:var(--abg);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.tip a{color:var(--a);font-weight:700}
+.tip ul{margin:4px 0 0;padding-left:18px}
+.total{margin-top:10px;background:var(--abg);color:var(--a);border-radius:10px;padding:10px 12px;font-weight:700;text-align:center}
+footer{margin-top:22px;color:var(--sub);font-size:13px}
+
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:var(--bg);padding:8px 0;margin-bottom:6px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600}
+.tabs a.on{color:#fff;background:var(--a);border-color:var(--a)}
+.tab[hidden]{display:none}
+.tab h2:first-child{margin-top:12px}
+table.plain td{text-align:left}
+table.plain td.w{white-space:nowrap;font-weight:700}
+table.plain td.w2{font-weight:700;width:38%}
+table.plain th{text-align:left}
+.ul{margin:0;padding-left:18px}.ul li{margin:4px 0}
+.check{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.check li{border-top:1px solid var(--line)}.check li:first-child{border-top:0}
+.check label{display:flex;gap:10px;align-items:center;padding:11px 14px;cursor:pointer}
+.check input{width:18px;height:18px;flex:none}
+.check input:checked+span{color:var(--sub);text-decoration:line-through}
+.lead b{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.hero div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.hero b{display:block;font-size:24px;color:var(--a)}
+.hero span{font-size:13px;color:var(--sub)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:10px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.phase{margin-top:16px}
+.ph{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.ph .when{margin:0}
+.phs{font-size:13px;color:var(--sub)}
+.check li{display:flex;align-items:center}
+.check label{flex:1}
+.go{flex:none;font-size:13px;color:var(--a);text-decoration:none;padding:0 14px;white-space:nowrap}
+.hero1{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;margin:6px 0 16px}
+.hero1 b{display:block;font-size:24px;color:var(--a)}
+.hero1 span{font-size:13px;color:var(--sub)}
+.todo{margin:4px 0 0;padding-left:18px;font-size:15px}
+.steps .todo li{margin:3px 0;padding:0;position:static;list-style:disc}
+.steps .todo li:before{display:none}
+.todo .go{padding:0 0 0 4px}
+[data-show][hidden]{display:none!important}
+
+.me{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 4px}
+.me-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:8px}
+.me-h b{font-size:15px}
+.me-h span{font-size:13px;color:var(--sub)}
+.me .form{border:0;padding:0;background:none}
+.form label .go{float:right;padding:0}
+.sum{margin-top:10px}
+.sum p{margin:6px 0;color:var(--sub);font-size:15px}
+.sum p b{color:var(--ink)}
+#sweep td,#sweep th{padding:8px 4px;font-size:14px}
+#sweep td:nth-child(2){text-align:left;min-width:120px}
+#sweep td:last-child{font-weight:700;color:var(--g)}
+#sweep tr.mine td{background:var(--abg)}
+#sweep small{color:var(--w);font-size:12px}
+.sbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:2px}
+.sbar i{display:block;height:100%;background:var(--a)}
+.pick{margin-top:10px;background:var(--gbg);border-radius:12px;padding:12px 14px;font-size:15px}
+.pick b{color:var(--g)}
+.crs{display:flex;gap:8px}
+.crs input{flex:1;min-width:0;padding:9px 8px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.crs a{flex:none;display:flex;align-items:center;text-decoration:none;color:#fff;background:var(--a);border-radius:8px;padding:0 14px;font-size:14px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips a{text-decoration:none;color:var(--a);background:var(--abg);border-radius:999px;padding:4px 10px;font-size:14px;font-weight:600}
+.check small{display:block;font-size:13px;color:var(--sub);font-weight:400}
+.tag{display:inline-block;font-size:12px;font-weight:700;font-style:normal;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:4px}
+#ckTxt{margin:0 2px 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>퇴사자 가이드</h1>
+<div class="me">
+<div class="me-h"><b>내 퇴사 정보</b><span>입력하면 모든 탭의 날짜와 금액이 바뀝니다. 이 브라우저에만 저장됩니다.</span></div>
+<div class="form">
+<label>퇴사일 (마지막 근무일)<input type="date" id="quit" value="2026-12-31" min="2026-12-01" max="2027-12-31"></label>
+<label>나이 (퇴사일 기준)<select id="age"><option value="0">50세 미만</option><option value="1">50세 이상 또는 장애인</option></select></label>
+<label>고용보험 가입 기간<a class="go" href="#t-unemp">계산 ›</a><select id="yrs"><option value="0">1년 미만</option><option value="1">1년 이상 3년 미만</option><option value="2" selected>3년 이상 5년 미만</option><option value="3">5년 이상 10년 미만</option><option value="4">10년 이상</option></select></label>
+<label>고용센터 방문일 (신청일)<input id="day" type="date" value="2027-01-04"></label>
+</div>
+</div>
+
+<nav class="tabs">
+<a href="#t-home">한눈에</a><a href="#t-unemp">실업급여</a><a href="#t-best">최적 조건</a><a href="#t-early">조기재취업</a><a href="#t-health">건강보험</a><a href="#t-money">연금·퇴직금</a><a href="#t-biz">사업자·알바</a><a href="#t-card">내일배움카드</a>
+</nav>
+
+<section id="t-home" class="tab">
+<div class="hero1"><b id="dday"></b><span>퇴사일까지</span></div>
+<h2>퇴사 전 체크리스트</h2>
+<div class="bar"><i id="ckBar"></i></div>
+<p class="note" id="ckTxt"></p>
+<ul class="check" id="ck">
+<li><label><input type="checkbox" id="c-agree"><span>날인된 합의서 1부 받아 보관</span></label></li>
+<li><label><input type="checkbox" id="c-irp"><span>IRP 계좌 만들고 통장 사본을 경영지원실에 제출<small>DC 퇴직급여는 IRP로만 받습니다. 이미 있으면 그 계좌를 냅니다.</small></span></label><a class="go" href="#t-money">퇴직금 ›</a></li>
+<li><label><input type="checkbox" id="c-reason"><span>이직 사유가 23번(경영상 필요)인지 확인</span></label></li>
+<li><label><input type="checkbox" id="c-loss"><span>상실신고, 이직확인서를 <span data-k="firstMD"></span>까지 처리해 달라고 요청</span></label><a class="go" href="#t-unemp">실업급여 ›</a></li>
+<li><label><input type="checkbox" id="c-bonus"><span>위로금을 퇴직소득으로 처리하는지 확인</span></label><a class="go" href="#t-money">세금 ›</a></li>
+<li data-show="moved"><label><input type="checkbox" id="c-moved"><span>바뀐 퇴사일의 희망퇴직 조건, 위로금, 이직 사유, 연차를 서면으로 확인</span></label></li>
+<li><label><input type="checkbox" id="c-w24"><span>고용24 가입하고 고용보험 가입 이력 확인</span></label><a class="go" href="#t-unemp">실업급여 ›</a></li>
+<li><label><input type="checkbox" id="c-backup"><span>회사 PC와 계정에 있는 개인 자료 백업</span></label></li>
+<li data-opt><label><input type="checkbox" id="c-biz"><span>개인사업자 휴업신고<em class="tag">해당자</em><small>실업급여 신청 전에 합니다. 시작일은 퇴사 다음 날입니다.</small></span></label><a class="go" href="#t-biz">사업자 ›</a></li>
+<li data-opt><label><input type="checkbox" id="c-card"><span>내일배움카드 신청<em class="tag">선택</em><small>외국어 과정이나 창업 계획이 있으면 퇴사 전에 합니다. "실업자 자격"은 아니오, 카드는 체크카드를 고릅니다.</small></span></label><a class="go" href="#t-card">내일배움카드 ›</a></li>
+</ul>
+<p class="note">체크한 내용은 이 브라우저에만 저장됩니다.</p>
+<h2>퇴사 후 일정</h2>
+<ol class="steps">
+<li><div class="n">1</div><div class="box"><span class="when"><span data-k="quitMD"></span></span><h3>퇴사</h3><ul class="todo"><li>마지막 급여에서 연차 정산 확인</li><li>근로소득, 퇴직소득 원천징수영수증 받기 <a class="go" href="#t-money">세금 ›</a></li></ul></div></li>
+<li><div class="n">2</div><div class="box"><span class="when"><span data-k="nextMD"></span> ~</span><h3>온라인 준비</h3><ul class="todo"><li>고용24 구직등록, 온라인 교육 <a class="go" href="#t-unemp">실업급여 ›</a></li><li>실업급여를 끝까지 받을지, 중간에 창업할지 정하기 <a class="go" href="#t-best">최적 조건 ›</a></li></ul></div></li>
+<li><div class="n">3</div><div class="box"><span class="when"><span data-k="firstMD"></span> ~</span><h3>실업급여 신청</h3><ul class="todo"><li>고용센터 방문 신청 (가장 빠른 날) <a class="go" href="#t-unemp">실업급여 ›</a></li></ul></div></li>
+<li><div class="n">4</div><div class="box"><span class="when">퇴사 후 한 달 안</span><h3>나머지 정리</h3><ul class="todo"><li>건강보험 임의계속가입 신청 <a class="go" href="#t-health">건강보험 ›</a></li><li>국민연금 실업크레딧 신청 <a class="go" href="#t-money">연금 ›</a></li><li data-show="early">개인사업자는 1/25까지 2026년분 부가세 신고 (매출이 있었으면 그대로) <a class="go" href="#t-biz">사업자 ›</a></li></ul></div></li>
+<li><div class="n">5</div><div class="box"><span class="when">신청 후</span><h3>4주마다</h3><ul class="todo"><li>실업인정 신청, 구직 활동 증명 <a class="go" href="#t-unemp">실업급여 ›</a></li><li>알바나 소득이 생기면 신고 <a class="go" href="#t-biz">알바 ›</a></li></ul></div></li>
+<li data-show="early"><div class="n">6</div><div class="box"><span class="when">2027년 5월</span><h3>종합소득세 신고</h3><ul class="todo"><li>연말정산에서 빠진 공제(의료비, 카드, 부양가족 등)가 있으면 홈택스에서 직접 신고 <a class="go" href="#t-money">세금 ›</a></li><li>취업을 못 했어도 2026년 소득은 이때 정산할 수 있습니다</li><li>개인사업자는 2026년 사업소득을 근로소득과 합쳐 신고 <a class="go" href="#t-biz">사업자 ›</a></li><li data-show="y27">2027년 급여분은 새 회사 연말정산에 합산하고, 취업을 못 하면 2028년 5월에 신고</li></ul></div></li>
+<li data-show="mar"><div class="n">6</div><div class="box"><span class="when">2028년 5월</span><h3>종합소득세 신고</h3><ul class="todo"><li>2026년분은 회사가 2월에 정산하므로 근로소득만 있으면 신고하지 않아도 됩니다</li><li>2027년 급여(1월~퇴사월)는 새 회사 연말정산에 합산하고, 취업을 못 하면 이때 신고해서 빠진 공제를 받습니다 <a class="go" href="#t-money">세금 ›</a></li><li>개인사업자는 매년 5월 사업소득 신고를 계속합니다 <a class="go" href="#t-biz">사업자 ›</a></li></ul></div></li>
+</ol>
+</section>
+
+<section id="t-unemp" class="tab">
+<div class="nums">
+<div class="num"><b><span data-k="daily"></span></b><span><span data-k="dailyLbl"></span></span></div>
+<div class="num"><b><span data-k="month"></span></b><span>한 달 (30일 기준)</span></div>
+<div class="num"><b>120~270일</b><span>받는 기간</span></div>
+</div>
+<p class="note" data-show="y27">2027년 퇴사는 하한액 68,480원 기준 예상치입니다. 상한이 오르면 약 70,560원까지 늘 수 있습니다.</p>
+
+<h2>받는 기간</h2>
+<div class="qa"><h3>고용보험 가입 기간 세는 법</h3><p><b>마지막으로 실업급여를 받은 뒤부터</b>, 공백 3년 이내로 이어진 회사를 모두 합칩니다. 공백이 3년을 넘으면 그 앞은 빠집니다. 육아휴직 기간도 포함됩니다.</p></div>
+<table>
+<tr><th>고용보험 가입 기간</th><th>50세 미만</th><th>50세 이상, 장애인</th></tr>
+<tr><td>1년 미만</td><td><b>120일</b></td><td><b>120일</b></td></tr>
+<tr><td>1년 이상 3년 미만</td><td><b>150일</b></td><td><b>180일</b></td></tr>
+<tr><td>3년 이상 5년 미만</td><td><b>180일</b></td><td><b>210일</b></td></tr>
+<tr><td>5년 이상 10년 미만</td><td><b>210일</b></td><td><b>240일</b></td></tr>
+<tr><td>10년 이상</td><td><b>240일</b></td><td><b>270일</b></td></tr>
+</table>
+
+<h2>내 실업급여 계산</h2>
+<div class="jobs">
+<h3>회사별 고용보험 가입 기간</h3>
+<div class="tip"><b>💡 내 가입 이력 확인하기</b> (로그인 후 "피보험자격 이력" 검색)
+<ul>
+<li><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a>: 피보험자격 이력 조회</li>
+<li><a href="https://total.comwel.or.kr" target="_blank" rel="noopener">근로복지공단 토탈서비스</a>: 피보험자격 이력내역서</li>
+<li><a href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a>: 고용보험 자격이력 내역서</li>
+</ul>
+입사일에는 <b>취득일</b>, 퇴사일에는 <b>상실일 전날</b>을 넣습니다. 짧은 알바나 인턴도 모두 넣습니다.</div>
+<div class="job"><div class="t">지금 회사</div><label>입사일<input type="date" id="curStart"></label><div class="fixed">퇴사일 (맨 위에서 변경)<div><span data-k="quitIso"></span></div></div></div>
+<div id="prevJobs"></div>
+<button class="btn" id="addJob" type="button">+ 이전 회사 추가</button>
+<div id="jobRes"></div>
+</div>
+<p class="note">회사 날짜를 넣으면 맨 위 가입 기간이 자동으로 바뀝니다. 나이, 방문일도 맨 위에서 바꿉니다.</p>
+<div id="res"></div>
+<p class="note">예상치이며, 실제 일수와 날짜는 고용센터가 정합니다.</p>
+
+<h2>신청 순서</h2>
+<ol class="steps">
+<li><div class="n">1</div><div class="box"><span class="when">퇴사 전</span><h3>회사에 서류 요청</h3><p>상실신고와 이직확인서를 <span data-k="firstLong"></span>까지 처리해 달라고 요청합니다.</p></div></li>
+<li><div class="n">2</div><div class="box"><span class="when"><span data-k="nextMD"></span> ~</span><h3>고용24 구직등록, 온라인 교육</h3><p>주말, 공휴일에도 온라인으로 할 수 있습니다.</p></div></li>
+<li><div class="n">3</div><div class="box"><span class="when"><span data-k="firstMD"></span> ~</span><h3>고용센터 방문 신청</h3><p>신분증을 가져갑니다. 사업자등록이 있으면 휴업 또는 폐업 사실증명원도 필요합니다.</p></div></li>
+<li><div class="n">4</div><div class="box"><span class="when">신청 후 7일</span><h3>대기기간</h3><p>급여가 없고, 나중에 따로 들어오지도 않습니다.</p></div></li>
+<li><div class="n">5</div><div class="box"><span class="when">신청 후 약 2주</span><h3>1차 실업인정</h3><p>8일 치가 입금됩니다.</p></div></li>
+<li><div class="n">6</div><div class="box"><span class="when">4주마다</span><h3>실업인정 신청</h3><p>구직 활동을 증명하면 28일 치(<span data-k="four"></span>)가 입금됩니다.</p></div></li>
+</ol>
+
+<h2>자주 나온 질문</h2>
+<div class="qa"><h3>언제부터 신청할 수 있나요?</h3><p>온라인 준비는 퇴사 다음 날(<span data-k="nextMD"></span>)부터 됩니다. 신청은 고용센터에 방문해야 하므로 <b><span data-k="firstLong"></span></b>이 가장 빠릅니다.</p></div>
+<div class="qa"><h3>외주를 먼저 하고 나중에 신청해도 되나요?</h3><p>됩니다. 다만 <b>퇴사 후 12개월(<span data-k="endLong"></span>)</b> 안에 다 받아야 하고, 외주 기간도 이 12개월에 들어갑니다. 맨 위 방문일을 늦춰 보면 사라지는 금액이 나옵니다. <a class="go" href="#t-best">최적 조건 ›</a></p></div>
+<div class="qa" data-show="y26"><h3>2027년에 금액이 오르면 우리도 오르나요?</h3><p><b>오르지 않습니다.</b> 금액은 퇴사일 당시 기준으로 정합니다.</p></div>
+<div class="qa" data-show="y27"><h3>2027년에 퇴사하면 무엇이 달라지나요?</h3><p>하루 금액이 2027년 기준(최소 68,480원)으로 바뀌고, 가입 기간이 늘어 받는 일수가 늘 수 있습니다. 1/1에 재직 중이면 새 연차가 생길 수 있습니다. 대신 희망퇴직 조건이 그대로인지 회사와 먼저 확인해야 합니다.</p></div>
+
+<h2>꼭 기억할 것</h2>
+<div class="warn"><ul>
+<li><b>빨리 신청합니다.</b> <span data-k="endLong"></span>이 지나면 남은 일수가 사라집니다.</li>
+<li><b>실업인정일을 놓치지 않습니다.</b> 사정이 있으면 미리 날짜 변경을 요청합니다.</li>
+<li><b>알바와 소득은 신고합니다.</b> 자세한 기준은 사업자·알바 탭에 있습니다.</li>
+</ul></div>
+</section>
+
+<section id="t-best" class="tab">
+<h2>내 최적 조건</h2>
+<p class="note" data-show="y27" style="margin-bottom:8px">2027년 퇴사자는 하루 금액을 2027년 하한액 68,480원으로 계산합니다. 2026년 퇴사자(68,100원)보다 조금 많고, 상한이 오르면 더 늘 수 있습니다.</p>
+<div id="best"></div>
+<div class="form" style="margin-top:10px"><label style="grid-column:1/-1">외주 예상 월수입 (세전, 만 원)<input id="inc" type="number" inputmode="numeric" min="0" step="10" placeholder="넣으면 언제 시작할지 비교합니다"></label></div>
+<div id="pick"></div>
+
+<h2>신청일에 따라 달라지는 금액</h2>
+<p class="lead" style="margin-bottom:10px">외주를 먼저 하고 늦게 신청하는 경우입니다. 늦을수록 퇴사 후 12개월에 걸려 받을 일수가 사라집니다.</p>
+<table id="sweep"></table>
+<p class="note">창업 합계는 마감일에 사업을 시작했을 때 받는 실업급여와 수당을 더한 값입니다. 외주 수입은 빼고 계산했습니다. 파란 줄은 맨 위 방문일입니다.</p>
+
+<h2>계산 기준</h2>
+<div class="qa"><ul class="ul">
+<li>신청일부터 7일은 대기기간이라 급여가 없습니다.</li>
+<li>퇴사 다음 날부터 12개월 안에 받은 일수만 계산합니다. (고용보험법 제48조)</li>
+<li>수당은 남은 일수 × 하루 금액 ÷ 2이고, 남은 일수가 절반 이상이어야 합니다. (시행령 제84조, 제85조)</li>
+<li>12개월이 지나 어차피 못 받을 일수는 수당에서도 뺐습니다. 법령에 정한 내용이 없어 적게 잡은 값입니다.</li>
+</ul></div>
+</section>
+
+<section id="t-early" class="tab">
+<h2>조기재취업수당</h2>
+<div class="warn" style="margin-bottom:10px"><b>새 회사 월급이 300만 원 이상이면 받지 못합니다.</b> 지금 회사 월급이 아니라 새로 취업한 회사의 월급이 기준입니다.
+<ul style="margin-top:6px"><li>받을 수 있는 경우: 월 300만 원 미만으로 취업, 또는 <b>창업</b>해서 12개월 이상 사업 유지</li><li>창업은 월급 기준이 없습니다. 다만 매출 실적이 있어야 실제로 사업했다고 인정받습니다.</li></ul></div>
+<div class="calc">남은 일수 ÷ 2 × <span data-k="daily"></span><small>받을 일수를 절반 이상 남기고 취업하거나 창업해서 12개월을 채우면 한 번에 받습니다.</small></div>
+<p class="note">맨 위에 입력한 나이, 가입 기간, 방문일로 계산합니다.</p>
+<div class="form" style="margin-top:10px"><label>방식<select id="mode"><option value="job">취업</option><option value="biz">창업 (사업자)</option></select></label><label><span id="jobL">취업일</span><input id="job" type="date" value="2027-03-02"></label><label id="npayL" style="grid-column:1/-1">새 회사 월급 (세전, 만 원)<input id="npay" type="number" inputmode="numeric" min="0" step="10" placeholder="예: 280"></label></div>
+<div id="early"></div>
+
+<h2>신청 순서</h2>
+<ol class="steps">
+<li class="g"><div class="n">1</div><div class="box"><span class="when">시작하는 날</span><h3>고용센터에 취업 또는 창업 신고</h3><p>이날부터 실업급여가 멈춥니다.</p></div></li>
+<li class="g"><div class="n">2</div><div class="box"><span class="when">12개월</span><h3>같은 곳에서 계속 근무하거나 사업 유지</h3><p>사업은 부가세, 종합소득세 신고로 매출 실적을 남겨 둡니다.</p></div></li>
+<li class="g"><div class="n">3</div><div class="box"><span class="when">12개월 뒤</span><h3>고용24나 고용센터에 청구</h3><p>취업은 재직 증빙, 사업은 과세증명자료를 붙입니다.</p></div></li>
+</ol>
+
+<h2>받지 못하는 경우</h2>
+<div class="warn"><ul>
+<li><b>새 회사 월급이 300만 원 이상</b> (2026년 11월 1일 이후 신청자부터)</li>
+<li>퇴사한 회사나 관계사에 재입사</li>
+<li>실업급여 신청 전에 채용이 약속된 곳에 입사</li>
+<li>실업급여 신청일부터 14일 안에 취업하거나 창업</li>
+<li>최근 2년 안에 이 수당을 받음</li>
+<li>사업자등록만 하고 매출 실적이 없음</li>
+</ul></div>
+
+<h2>법령 근거</h2>
+<table class="plain">
+<tr><th>조문</th><th>내용</th></tr>
+<tr><td class="w2">고용보험법 제64조</td><td>재취업하거나 사업을 하면 지급합니다. 2년 안에 받은 적이 있으면 제외합니다.</td></tr>
+<tr><td class="w2">시행령 제84조</td><td>실업 신고일부터 14일이 지난 뒤 시작하고, 받을 일수를 절반 이상 남겨야 합니다. 고용이나 사업은 12개월 이상 이어져야 합니다.</td></tr>
+<tr><td class="w2">시행령 제84조 1호 라목</td><td>고시 금액 이상의 임금을 받는 재취업은 제외합니다. 사업에는 이 조건이 없습니다.</td></tr>
+<tr><td class="w2">시행령 제85조</td><td>하루 금액 × 남은 일수 × 1/2</td></tr>
+<tr><td class="w2">시행령 제86조</td><td>시작일부터 12개월이 지난 뒤 청구합니다. 퇴사일에 65세 이상이면 바로 청구합니다.</td></tr>
+<tr><td class="w2">시행규칙 제109조</td><td>사업은 과세증명자료처럼 실제로 사업했다는 서류를 냅니다.</td></tr>
+<tr><td class="w2">고용노동부 고시 제2026-71호</td><td>기준 임금은 월 300만 원입니다. 2026년 11월 1일 이후 수급자격을 신청한 사람부터 적용합니다.</td></tr>
+</table>
+<p class="note">2026년 12월 현행 법령 기준입니다. 2027년 시행 개정은 구직급여 계산에 영향이 없습니다.</p>
+</section>
+
+<section id="t-health" class="tab">
+<h2>퇴사 후 건강보험</h2>
+<p class="lead">아무것도 안 하면 <b>지역가입자</b>로 바뀝니다. 지역보험료는 세대 단위로 매기고, 가족 명의 재산과 자동차까지 합산합니다.</p>
+<table class="plain">
+<tr><th>방법</th><th>보험료</th><th>조건</th></tr>
+<tr><td class="w">임의계속가입</td><td>재직 중 월급에서 떼던 금액과 비슷</td><td>직장가입자 1년 이상, 기한 안에 신청</td></tr>
+<tr><td class="w">가족 피부양자</td><td>0원</td><td>가족이 직장가입자이고 본인 소득, 재산이 기준 이하</td></tr>
+<tr><td class="w">지역가입자</td><td>소득, 재산, 자동차로 계산</td><td>자동 전환</td></tr>
+</table>
+
+<div class="tip"><b>💡 지역보험료가 얼마 나올지 미리 보기</b>
+<ul>
+<li><a href="https://www.nhis.or.kr" target="_blank" rel="noopener">국민건강보험공단 홈페이지</a> 또는 The건강보험 앱에서 "지역보험료 모의계산"을 검색합니다.</li>
+<li>가장 정확한 방법은 <b>1577-1000</b>에 전화해 "퇴직 후 지역보험료 예상액"을 묻는 것입니다. 공단이 가진 소득, 재산 자료로 바로 알려 줍니다.</li>
+</ul>
+이 금액과 재직 중 내던 건강보험료를 비교해서 싼 쪽을 고릅니다.</div>
+
+<h2>임의계속가입</h2>
+<div class="qa"><ul class="ul">
+<li>본인은 직장가입자로 남고, <b>가족도 피부양자 자격을 유지</b>합니다.</li>
+<li>보험료는 퇴사 전 12개월 평균 보수로 정하고, 절반을 경감받습니다.</li>
+<li>최대 <b>36개월</b> 유지되고, 재취업하면 끝납니다.</li>
+<li>첫 지역보험료 고지서의 <b>납부기한에서 2개월 안</b>에 신청해야 합니다. 놓치면 다시 못 합니다.</li>
+<li>직원 없는 개인사업자가 있어도 신청할 수 있습니다.</li>
+</ul></div>
+<p class="note">신청: 건강보험공단 지사, 1577-1000, The건강보험 앱 (국민건강보험법 제110조)</p>
+
+<h2>가족이 취업하면</h2>
+<div class="qa"><ul class="ul">
+<li>취업한 가족은 피부양자에서 자동으로 빠집니다. 자녀는 둘 중 누구 밑에 둘지 정합니다.</li>
+<li>본인이 그 가족의 피부양자가 될 수 있으면 임의계속가입보다 쌉니다. 공단에 확인합니다.</li>
+</ul></div>
+</section>
+
+<section id="t-money" class="tab">
+<h2>국민연금</h2>
+<div class="qa"><ul class="ul">
+<li><b>실업크레딧:</b> 실업급여를 받는 동안 신청하면 보험료의 75%를 국가가 내 줍니다.</li>
+<li><b>납부예외:</b> 소득이 없는 기간에는 납부를 멈출 수 있습니다.</li>
+</ul></div>
+<p class="note">문의: 국민연금공단 1355</p>
+
+<h2>퇴직급여</h2>
+<div class="qa"><ul class="ul">
+<li>DC형(미래에셋증권) 적립금은 <b>IRP 계좌</b>로만 받습니다. 퇴사 전에 계좌를 만들고 통장 사본을 경영지원실에 냅니다.</li><li>아무 증권사나 은행에 만들어도 되고, 같은 미래에셋증권에 만들면 간단합니다. 앱에서 비대면으로 만들 수 있습니다. 이미 IRP가 있으면 그 계좌를 냅니다.</li>
+</ul></div>
+
+<h2>세금</h2>
+<div class="qa"><ul class="ul">
+<li><b>위로금:</b> 퇴직소득으로 처리하는지 회사에 확인합니다. 세금 차이가 큽니다.</li>
+<li data-show="y27"><b>2027년 급여(1월~퇴사월):</b> 새 회사에 이전 회사 원천징수영수증을 내서 합산합니다. 취업을 못 하면 2028년 5월에 신고합니다.</li>
+<li data-show="mar"><b>2026년 연말정산:</b> 2월분 급여 때 회사가 정상으로 정산합니다. 공제 서류를 그때 내면 근로소득만 있는 경우 5월 신고는 필요 없습니다.</li>
+<li data-show="early"><b>2026년 연말정산:</b> 회사는 1~2월 연말정산을 해 주지 않습니다. 퇴사할 때 기본공제만으로 정산하고 끝내므로, 의료비, 카드, 부양가족 같은 공제는 <b>2027년 5월 종합소득세 신고</b>로 직접 받습니다.</li>
+<li><b>빠진 공제가 있으면:</b> 재취업 여부와 상관없이 <b>2027년 5월 종합소득세 신고</b>로 직접 정산합니다. 홈택스에서 연말정산 간소화 자료를 불러와 넣으면 됩니다.</li>
+<li><b>새 회사에 취업하면:</b> 새 회사 연말정산은 2027년 소득분(2028년 초)입니다. 2026년분과 섞이지 않습니다.</li>
+<li><b>원천징수영수증:</b> 퇴사할 때 근로소득, 퇴직소득 두 가지를 받아 둡니다. 근로소득 영수증은 새 회사 연말정산과 5월 신고에, 퇴직소득 영수증은 IRP 연금 수령 때 필요합니다.</li>
+<li><b>실업급여:</b> 비과세입니다.</li>
+</ul></div>
+</section>
+
+<section id="t-biz" class="tab">
+<h2>개인사업자가 있으면</h2>
+<div class="qa"><p>퇴사 전 매출은 실업급여와 관계없습니다. 사업자등록이 있으면 <b>취업한 것으로 봐서 실업급여를 못 받습니다.</b> 휴업이나 폐업 신고를 해서 실제로 사업을 안 한다는 것을 증명하면 받을 수 있습니다. (고용보험법 시행규칙 제92조 8호)</p></div>
+<ol class="steps">
+<li><div class="n">1</div><div class="box"><span class="when">신청 전</span><h3>홈택스 휴업신고</h3><p>시작일은 퇴사 다음 날, 재개 예정일은 넉넉하게 잡습니다. 보통 당일 처리됩니다.</p></div></li>
+<li><div class="n">2</div><div class="box"><span class="when">신청 전</span><h3>휴업사실증명원 발급</h3><p>고용센터에 냅니다.</p></div></li>
+<li><div class="n">3</div><div class="box"><span class="when">휴업 중</span><h3>세금 신고는 계속</h3><p>1월 부가세와 5월 종합소득세는 <b>2026년분</b>이라, 2026년 매출이 있었으면 그대로 신고합니다. 휴업한 2027년분은 0원으로 신고합니다. 휴업 중 매출이 생기면 재개 신고부터 합니다.</p></div></li>
+</ol>
+
+<h2>알바를 하면</h2>
+<p class="lead">아래 중 하나에 해당하면 <b>취업</b>으로 봐서 그 기간은 실업급여가 안 나옵니다.</p>
+<div class="qa"><ul class="ul">
+<li>주 15시간 이상, 또는 월 60시간 이상</li>
+<li>3개월 이상 계속 근무</li>
+<li>하루 번 돈이 하루 실업급여(<span data-k="daily"></span>) 이상</li>
+<li>일용직으로 일한 날</li>
+</ul></div>
+<p class="note">기준보다 적게 일해도 <b>실업인정일에 반드시 신고</b>합니다. 일한 날만 빠지고 나머지는 받습니다. (고용보험법 제47조, 시행규칙 제92조)</p>
+
+<h2>신고 안 하면</h2>
+<table class="plain">
+<tr><th>경우</th><th>환수</th><th>처벌</th></tr>
+<tr><td class="w">본인만 숨김</td><td>받은 돈 + 최대 2배</td><td>3년 이하 징역 또는 3천만 원 이하 벌금</td></tr>
+<tr><td class="w">사장과 짜고 숨김</td><td>받은 돈 + 최대 5배</td><td>둘 다 5년 이하 징역 또는 5천만 원 이하 벌금</td></tr>
+</table>
+<p class="note">사장이 고용보험에 가입하지 않아도 국세청 지급명세서로 드러납니다. (고용보험법 제62조, 제116조)</p>
+</section>
+
+<section id="t-card" class="tab">
+<h2>국민내일배움카드</h2>
+<p class="lead">직업훈련비를 나라가 대신 내 주는 카드입니다. 재직 중에도, 실업급여를 받는 중에도 쓸 수 있습니다.</p>
+<div class="nums">
+<div class="num"><b>300만 원</b><span>5년 동안 쓸 한도</span></div>
+<div class="num"><b>+200만 원</b><span>요건 맞으면 추가</span></div>
+<div class="num"><b>7일 안</b><span>발급 결정</span></div>
+</div>
+
+<h2>언제 신청하나요</h2>
+<ol class="steps">
+<li><div class="n">1</div><div class="box"><span class="when">지금 ~ 퇴사 전</span><h3>카드 신청</h3><p>재직 중에도 발급됩니다. <b>외국어 과정은 고용보험에 가입된 동안만</b> 신청할 수 있어서 퇴사 전에 수강 신청까지 해야 합니다.</p></div></li>
+<li><div class="n">2</div><div class="box"><span class="when">퇴사 후</span><h3>과정 수강</h3><p>실업급여를 받으면서 들을 수 있고, 훈련에 참여한 것은 구직 활동으로 인정됩니다.</p></div></li>
+<li><div class="n">3</div><div class="box"><span class="when">실업급여 끝난 뒤</span><h3>훈련장려금</h3><p>훈련장려금은 실업급여를 받는 기간과 겹치면 나오지 않고, 실업급여가 끝난 뒤부터 나옵니다. 정확한 처리는 고용센터에 확인합니다.</p></div></li>
+</ol>
+
+<h2>어떻게 신청하나요</h2>
+<ol class="steps">
+<li class="g"><div class="n">1</div><div class="box"><span class="when">고용24</span><h3>카드 발급 신청</h3><p><a class="go" style="padding:0" href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a>에 로그인해 "국민내일배움카드 발급 신청"을 합니다. 퇴사 후 신청하면 구직신청이 먼저 필요하고, 실업급여 때문에 이미 했다면 그대로 사용합니다.</p></div></li>
+<li class="g"><div class="n">2</div><div class="box"><span class="when">7일 안</span><h3>발급 결정, 카드 수령</h3><p>결과는 고용24로 알려 줍니다. 신한카드나 NH카드 중 하나를 고릅니다. 신용카드는 첫해 연회비가 붙으니 체크카드로 받고, 자부담은 연결 계좌에 미리 넣어 둡니다.</p></div></li>
+<li class="g"><div class="n">3</div><div class="box"><span class="when">고용24</span><h3>과정 검색</h3><p><a class="go" style="padding:0" href="https://www.work24.go.kr/hr/a/a/1100/trnnCrsInf.do" target="_blank" rel="noopener">고용24 훈련과정 검색 ›</a>에서 분야, 지역, 자부담 금액, 훈련장려금 여부를 보고 고릅니다.</p></div></li>
+<li class="g"><div class="n">4</div><div class="box"><span class="when">수강 신청</span><h3>훈련 상담 후 신청</h3><p>140시간 이상 과정은 고용센터나 고용24에서 훈련 상담을 먼저 받습니다. K-디지털 트레이닝, 특화훈련은 상담 없이 신청합니다.</p></div></li>
+<li class="g"><div class="n">5</div><div class="box"><span class="when">개강</span><h3>자부담 결제, 출석</h3><p>훈련기관에서 자부담을 내일배움카드로 결제하고, 매일 입실과 퇴실을 찍습니다. 카드를 안 가져가 못 찍으면 결석입니다.</p></div></li>
+</ol>
+
+<h2>어떤 교육이 있나요</h2>
+<div class="box" style="margin-bottom:10px">
+<h3 style="margin-bottom:8px">🔎 교육 찾기</h3>
+<div class="crs"><input id="crsQ" type="search" placeholder="배우고 싶은 것 (예: 도배)"><a id="crsGo" href="https://www.work24.go.kr/hr/a/a/1100/trnnCrsInf.do" target="_blank" rel="noopener">찾기</a></div>
+<div class="chips" id="crsChips"></div>
+<p style="font-size:13px">누르면 고용24 검색 결과가 새 창에 열립니다. 카드 없이 듣는 기술 교육은 <a class="go" style="padding:0" href="https://www.kopo.ac.kr" target="_blank" rel="noopener">한국폴리텍대학 ›</a>에서 찾습니다.</p>
+</div>
+<table class="plain">
+<tr><th>과정</th><th>배우는 것</th><th>비용</th></tr>
+<tr><td class="w2">K-디지털 트레이닝 (KDT)</td><td>AI, 클라우드, DevOps, 웹과 앱 개발, 데이터, 보안. 6개월 안팎 부트캠프</td><td>90% 이상 지원, 자부담 최대 60만 원. 카드 1장에 1번</td></tr>
+<tr><td class="w2">KDT 단기</td><td>KDT 분야의 짧은 과정</td><td>90% 이상 지원. 한도에서 150만 원을 쓴 것으로 침. 한도를 다 쓴 뒤에도 1번 더 지원받을 수 있음</td></tr>
+<tr><td class="w2">K-디지털 기초역량 (KDC)</td><td>온라인 입문 과정 (파이썬, 데이터 분석, AI 활용)</td><td>한도와 별도로 50만 원 추가</td></tr>
+<tr><td class="w2">국가기간산업직종</td><td>기계, 전기, 용접, 자동차정비, 건축과 인테리어 시공, 품질관리</td><td>90% 이상 지원은 카드 1장에 1번, 자부담 최대 60만 원. 한도에서 200만 원을 쓴 것으로 침</td></tr>
+<tr><td class="w2">산업구조변화 대응 특화훈련</td><td>지역, 산업에 맞춘 취업 과정</td><td>90% 이상 지원은 카드 1장에 1번, 자부담 최대 60만 원. 한도에서 200만 원을 쓴 것으로 침</td></tr>
+<tr><td class="w2">일반 과정</td><td>도배, 타일, 요리, 미용, 회계, 컴퓨터 자격증, 디자인 등</td><td>과정마다 자부담이 다름</td></tr>
+<tr><td class="w2">외국어</td><td>어학</td><td><b>재직 중에만</b> 신청</td></tr>
+</table>
+<div class="tip" style="margin-top:10px"><b>💡 도배, 지게차 같은 기술 과정</b> 고용24 "국민내일배움카드 훈련과정"에서 과정명과 지역으로 검색합니다. 과정 상세에 훈련비, 자부담 금액, 훈련시간이 나옵니다.
+<ul>
+<li><b>도배:</b> 도배기능사 취득 과정이 여러 개 있습니다. 찾아본 과정들은 자부담이 훈련비의 35% 정도였습니다.</li>
+<li><b>지게차:</b> "지게차운전기능사"나 "3톤 미만 지게차"로 검색합니다. 1~2개월 과정이 많고, 자부담은 과정마다 다릅니다.</li>
+<li>140시간이 안 되는 짧은 과정은 훈련장려금이 없습니다.</li>
+</ul></div>
+<p class="note">공무원, 공인중개사 같은 시험 준비, 취미, 학위 과정은 지원하지 않습니다.</p>
+
+<h2>쉬는 동안 수강 신청</h2>
+<p class="lead" style="margin-bottom:10px">카드가 있으면 상황별로 이렇게 됩니다.</p>
+<table class="plain">
+<tr><th>상황</th><th>수강 신청</th></tr>
+<tr><td class="w2">회사 휴직 중</td><td>됩니다</td></tr>
+<tr><td class="w2">퇴사 후, 사업자 없음</td><td>됩니다</td></tr>
+<tr><td class="w2">퇴사 후, 개업 1년 이상이고 매출 4억 원 미만인 사업자 (휴업 포함)</td><td>됩니다</td></tr>
+<tr><td class="w2">퇴사 후, 개업 1년 미만이거나 매출 4억 원 이상인 사업자</td><td>이번 2년 안의 첫 수강 신청을 재직 중에 했으면 됩니다</td></tr>
+</table>
+<div class="qa" style="margin-top:10px"><p>사업자 기준은 발급일부터 <b>2년 단위로, 그 2년 안의 첫 수강 신청</b>에서만 봅니다. 개업 1년 미만인 사업자가 있으면 퇴사 전에 과정 하나를 수강 신청해 둡니다. 다만 지원 제외 대상이 되면 카드 사용을 중지할 수 있다는 조항도 있어서, 고용센터에 먼저 확인합니다.</p></div>
+<p class="note">외국어 과정은 고용보험에 가입된 동안만 신청할 수 있습니다. 도배, 지게차는 이 제한이 없습니다. (운영규정 제4조, 제8조, 제18조)</p>
+
+<h2>훈련장려금</h2>
+<div class="qa"><ul class="ul">
+<li>140시간 이상 과정에서 출석률이 80% 이상이면 받습니다. 원격 과정은 받을 수 없습니다.</li>
+<li>월 최대 <b>11.6만 원</b>, KDT 같은 특화과정은 <b>20만 원</b>입니다. (고용24 안내 기준)</li>
+<li>고용노동부가 정한 과정은 특별훈련수당이 더 나옵니다. 월 최대 수도권 10만 원, 비수도권 20만 원, 인구감소지역 30만 원이고, KDT 일부 과정은 그 두 배입니다.</li>
+</ul></div>
+
+<h2>자주 나온 질문</h2>
+<div class="qa"><h3>권고사직이 아니어도 되나요?</h3><p>됩니다. 이직 사유와 관계없이 발급되고, 재직 중에 만들어도 한도는 같습니다. 180일 안에 퇴사할 사람은 <b>연봉, 회사 규모와도 관계없습니다.</b></p></div>
+<div class="qa"><h3>지금 만들까요, 퇴사 후에 만들까요?</h3><p>외국어 과정을 듣거나, 개업한 지 1년이 안 된 개인사업자가 있으면 <b>지금</b> 만듭니다. 그 밖에는 퇴사 후에 만들어도 차이가 거의 없습니다. 유효기간 5년은 발급일부터 셉니다.</p></div>
+<div class="qa"><h3>훈련 받는 동안 실업급여가 나오나요?</h3><p><b>나옵니다.</b> 훈련 참여가 구직 활동으로 인정됩니다. 다만 4주마다 실업인정은 계속 신청하고, 훈련과 겹치면 미리 날짜를 바꿉니다. 받는 기간이 늘지는 않고, 훈련장려금은 실업급여가 끝난 뒤부터 나옵니다.</p></div>
+<div class="qa"><h3>개인사업자가 있으면 못 듣나요?</h3><p>개업한 지 1년이 넘었고 최근 1년 매출이 4억 원 미만이면 들을 수 있습니다. 실업급여를 받는지는 상관없습니다. 1년 미만이어도 들을 수 있는 경우는 위 "쉬는 동안 수강 신청"에 있습니다. 사업자등록증이 있으면 휴업 중이어도 훈련장려금은 나오지 않습니다. 고용보험에 임의가입한 사업자만 예외입니다.</p></div>
+<div class="qa"><h3>국비지원과 내일배움카드는 다른가요?</h3><p>국비지원은 나라가 교육비를 대 주는 교육을 모두 가리키는 말이고, 내일배움카드가 그중 가장 큰 통로입니다. 학원 광고의 "국비지원 무료"는 대부분 카드 과정이라 카드가 먼저 있어야 합니다. 한국폴리텍대학이나 지자체 기술교육원은 카드 없이 기관마다 따로 모집합니다. 이런 교육을 듣는 동안에는 카드 지원을 받을 수 없습니다.</p></div>
+
+<h2>꼭 기억할 것</h2>
+<div class="warn"><ul>
+<li><b>KDT는 카드 1장에 1번입니다.</b> 듣고 나면 한도 300만 원을 다 쓴 것으로 칩니다.</li>
+<li><b>사업자등록증이 있으면</b> 훈련장려금이 나오지 않습니다. 고용보험에 임의가입한 사업자만 하루 최대 1만 8천 원을 받습니다. 알바는 주 15시간 미만이고 고용보험에 가입돼 있으면 근로계약서를 내고 받습니다. <a class="go" style="padding:0" href="#t-biz">사업자·알바 ›</a></li>
+<li><b>개업 1년 미만이거나 매출 4억 원 이상인 사업자</b>는 퇴사 후에는 카드 지원을 받을 수 없습니다. 재직 중에 발급과 수강 신청을 해 둡니다.</li>
+<li><b>출석률 80%</b>를 못 채우면 수료도 장려금도 없습니다.</li>
+<li>한 번 들은 과정과 같은 과정은 다시 신청할 수 없습니다.</li>
+</ul></div>
+<p class="note">국민내일배움카드 운영규정(고용노동부 고시, 2026.5.11 개정) 기준입니다. 2026년 1월 이후 시작한 과정부터 특화과정에도 자부담이 생겼습니다.</p>
+</section>
+
+<footer>최종 기준은 고용센터와 각 공단의 안내입니다. 문의: 고용노동부 1350, 건강보험 1577-1000, 국민연금 1355</footer>
+</main>
+
+<script>
+(function(){
+var DAYS=[[120,150,180,210,240],[120,180,210,240,270]],UP=68100,END=new Date(2027,11,31);
+var HOL=window.UB_HOL=["2027-01-01","2027-02-08","2027-02-09","2027-03-01","2027-05-05","2027-05-13","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-11","2027-12-27","2028-03-01","2028-05-05","2028-08-15","2028-10-03","2028-10-09","2028-12-25"];
+var $=function(i){return document.getElementById(i)},ids=["quit","age","yrs","day","mode","job","npay","inc"];
+function won(n){return Math.round(n).toLocaleString("ko-KR")+"원"}
+function man(n){return Math.round(n/10000).toLocaleString("ko-KR")+"만 원"}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function diff(a,b){return Math.round((b-a)/864e5)}
+function fmt(d){return (d.getMonth()+1)+"/"+d.getDate()+"("+"일월화수목금토"[d.getDay()]+")"}
+function fmtY(d){return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일"}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function off(d){return d.getDay()===0||d.getDay()===6||HOL.indexOf(iso(d))>=0}
+function work(d,s){var x=new Date(d);while(off(x))x=add(x,s||1);return x}
+function parse(v,def){var p=(v||"").split("-"),d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?def:d}
+function calc(){
+  var quit=parse($("quit").value,new Date(2026,11,31));
+  var y27=quit>=new Date(2027,0,1),total=DAYS[+$("age").value][+$("yrs").value],daily=y27?68480:UP,need=Math.ceil(total/2);
+  END=new Date(quit.getFullYear()+1,quit.getMonth(),quit.getDate());
+  var start=parse($("day").value,work(add(quit,1)));
+  var moved=start<=quit;if(moved){start=work(add(quit,1))}
+  var rows="",left=total,sum=0,n=1,d=add(start,14),cut=false;
+  while(left>0){
+    var want=n===1?8:28,days=Math.min(want,left);
+    if(d>END){var over=diff(END,d);days=Math.max(0,days-over);cut=true}
+    if(days<=0)break;
+    left-=days;sum+=days*daily;
+    rows+="<tr><td>"+n+"차</td><td>"+fmt(d)+"</td><td>"+days+"일</td><td>"+won(days*daily)+"</td><td>"+won(sum)+"</td></tr>";
+    if(cut)break;n++;d=add(d,28);
+  }
+  var h='<div class="nums"><div class="num"><b>'+won(daily)+'</b><span>하루'+(y27?' (예상)':'')+'</span></div><div class="num"><b>'+total+'일</b><span>받는 기간</span></div><div class="num"><b>'+won(sum)+'</b><span>끝까지 받으면</span></div></div>';
+  h+='<p class="note">'+fmt(start)+'~'+fmt(add(start,6))+'은 대기기간이라 급여가 없습니다. '+fmt(add(start,7))+'부터 일수를 세고, 첫 입금은 1차 실업인정 뒤입니다.</p>';
+  if(y27)h+='<div class="warn" style="margin:8px 0"><b>2027년 퇴사 예상치입니다.</b> 하루 금액은 2027년 하한액 68,480원으로 잡았고, 상한이 오르면 약 70,560원까지 늘 수 있습니다. 퇴사일을 바꾸면 희망퇴직 조건, 위로금, 연차가 달라질 수 있으니 회사와 먼저 확인하세요.</div>';
+  if(moved)h+='<p class="note">방문일이 퇴사일보다 빨라서 '+fmt(start)+'(퇴사 후 첫 평일)로 바꿔 계산했습니다.</p>';
+  if(cut)h+='<div class="warn" style="margin:8px 0"><b>'+left+'일 치('+won(left*daily)+')를 못 받습니다.</b> 퇴사 후 12개월인 '+fmt(END)+'이 지나면 남은 일수가 사라집니다. 방문일을 앞당기세요.</div>';
+  h+='<table id="sched" style="margin-top:8px"><tr><th>회차</th><th>실업인정일</th><th>일수</th><th>입금 예상액</th><th>누적</th></tr>'+rows+'</table>';
+  $("res").innerHTML=h;
+
+  // 신청일 A 기준: 끝까지 받기와, 수당이 가장 큰 마감일에 창업하기
+  function plan(A){
+    var s7=add(A,7),pay=Math.max(0,Math.min(total,diff(s7,END)+1)),u=Math.min(total-need,pay),bd=add(s7,u),first=add(A,14),rest=pay-u,ok=bd>=first&&bd<=END&&rest>0;
+    return{A:A,pay:pay,lost:total-pay,full:pay*daily,first:first,bd:bd,used:u,bonus:ok?Math.round(rest*daily/2):0,ok:ok};
+  }
+  var P=plan(start),be=daily/2*30,last=work(add(END,-(total+6)),-1),A0=work(add(quit,1));
+  var b='<div class="nums"><div class="num"><b>'+fmt(last)+'</b><span>전액 받는 신청 마감</span></div><div class="num"><b>'+(P.ok?fmt(P.bd):"없음")+'</b><span>창업 시작 마감</span></div><div class="num"><b>'+man(be)+'</b><span>외주 손익분기 (월)</span></div></div><div class="qa sum">';
+  b+='<p><b>실업급여만 받으면</b> '+fmt(start)+'에 신청해서 '+P.pay+'일, '+man(P.full)+'을 받습니다.'+(P.lost?' 신청이 늦어 <b>'+P.lost+'일 치('+man(P.lost*daily)+')가 사라집니다.</b>':'')+'</p>';
+  if(P.ok)b+='<p><b>창업한다면</b> '+fmt(P.first)+'부터 '+fmt(P.bd)+' 사이에 시작합니다. 마감일에 시작하면 실업급여 '+man(P.used*daily)+'에 수당 '+man(P.bonus)+'을 더해 <b>'+man(P.used*daily+P.bonus)+'</b>입니다. 수당은 '+fmtY(new Date(P.bd.getFullYear()+1,P.bd.getMonth(),P.bd.getDate()))+' 이후 청구합니다.</p>';
+  else b+='<p><b>창업한다면</b> 이 신청일로는 수당이 나오지 않습니다. 방문일을 앞당겨 보세요.</p>';
+  b+='<p><b>일찍 시작할수록</b> 하루에 '+won(daily/2)+'씩 줄어듭니다. 외주 월수입이 '+man(be)+'보다 많으면 일감이 생기는 대로 시작하는 편이 낫습니다.</p>';
+  b+='<p><b>재취업</b>은 새 회사 월급이 300만 원 미만일 때만 수당이 나오고, 마감일은 창업과 같습니다.</p></div>';
+  $("best").innerHTML=b;
+
+  var inc=(+$("inc").value||0)*10000,pk="";
+  if(inc>0&&P.ok){
+    var N=diff(P.first,P.bd),loss=N*daily/2,gain=N*inc/30;
+    if(N<=0)pk='<div class="pick">시작할 수 있는 날이 '+fmt(P.bd)+' 하루뿐입니다.</div>';
+    else if(gain>loss)pk='<div class="pick"><b>'+fmt(P.first)+'에 바로 시작하는 편이 '+man(gain-loss)+' 이득입니다.</b><br>마감일보다 실업급여와 수당이 '+man(loss)+' 줄지만, 외주 수입이 '+man(gain)+' 늘어납니다.</div>';
+    else pk='<div class="pick"><b>마감일 '+fmt(P.bd)+'에 시작하는 편이 '+man(loss-gain)+' 이득입니다.</b><br>바로 시작하면 외주 수입은 '+man(gain)+' 늘지만, 실업급여와 수당이 '+man(loss)+' 줄어듭니다.</div>';
+  }
+  $("pick").innerHTML=pk;
+
+  var t='<tr><th>신청일</th><th>실업급여만</th><th>창업 마감</th><th>창업 합계</th></tr>',k=0,A=A0;
+  while(add(A,7)<=END&&k<12){
+    var R=plan(A),w=Math.round(R.pay/total*100),mine=A.getFullYear()===start.getFullYear()&&A.getMonth()===start.getMonth();
+    t+='<tr'+(mine?' class="mine"':'')+'><td>'+fmt(A)+'</td><td><div class="sbar"><i style="width:'+w+'%"></i></div>'+man(R.full)+(R.lost?' <small>'+R.lost+'일 사라짐</small>':'')+'</td><td>'+(R.ok?fmt(R.bd):"-")+'</td><td>'+(R.ok?man(R.used*daily+R.bonus):"-")+'</td></tr>';
+    k++;A=work(new Date(A0.getFullYear(),A0.getMonth()+k,A0.getDate()));
+  }
+  $("sweep").innerHTML=t;
+
+  var biz=$("mode").value==="biz";
+  $("jobL").textContent=biz?"사업 시작일":"취업일";$("npayL").hidden=biz;
+  var job=parse($("job").value,null),s7=add(start,7),e;
+  if(!job)e='<p class="note">'+(biz?"사업 시작일":"취업일")+'을 넣어 주세요.</p>';
+  else{
+    var used=Math.min(total,Math.max(0,diff(s7,job))),rest=total-used,restEff=Math.max(0,Math.min(rest,P.pay-used)),got=used*daily;
+    var s14=add(start,14),np=+$("npay").value||0,rich=!biz&&np>=300;
+    var ok=job>=s14&&job<=END&&rest>=need&&!rich&&restEff>0,bonus=ok?Math.round(restEff*daily/2):0;
+    e='<div class="nums" style="margin-top:10px"><div class="num"><b>'+won(got)+'</b><span>받은 실업급여 ('+used+'일)</span></div><div class="num"><b>'+(ok?won(bonus):"대상 아님")+'</b><span>조기재취업수당</span></div><div class="num"><b>'+won(got+bonus)+'</b><span>합계</span></div></div>';
+    if(rich)e+='<p class="note"><b>새 회사 월급이 300만 원 이상이면 대상이 아닙니다.</b> 창업은 이 기준이 없습니다.</p>';
+    else if(job<s14)e+='<p class="note">신청일부터 14일이 지난 '+fmt(s14)+' 이후에 시작해야 대상입니다.</p>';
+    else if(job>END)e+='<p class="note">퇴사 후 12개월('+fmt(END)+')이 지나 대상이 아닙니다.</p>';
+    else if(rest<need)e+='<p class="note">남은 일수가 '+rest+'일이라 '+need+'일에 못 미칩니다.</p>';
+    else if(!ok)e+='<p class="note">퇴사 후 12개월 안에 더 받을 일수가 남지 않아 수당이 없습니다.</p>';
+    else e+='<p class="note">남은 '+restEff+'일의 절반을 받습니다.'+(restEff<rest?' 12개월이 지나 어차피 못 받을 '+(rest-restEff)+'일은 뺐습니다.':'')+' 시작하지 않고 끝까지 받으면 '+won(P.full)+'입니다.</p>';
+  }
+  e+='<p class="note">늦어도 <b>'+fmt(add(s7,total-need))+'</b>까지 시작해야 대상입니다. 수당은 12개월 뒤 청구하고, 월급이나 사업 수입은 별도입니다.</p>';
+  $("early").innerHTML=e;
+  try{var o={};ids.forEach(function(i){o[i]=$(i).value});localStorage.setItem("ub-v3",JSON.stringify(o))}catch(x){}
+}
+try{var o=JSON.parse(localStorage.getItem("ub-v3")||"{}");ids.forEach(function(i){if(o[i]!=null)$(i).value=o[i]})}catch(x){}
+ids.forEach(function(i){$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});
+calc();
+})();
+</script>
+<script>
+(function(){
+var DAY=864e5,END=Date.UTC(2026,11,31),KEY="ub-jobs";
+var box=document.getElementById("prevJobs"),cur=document.getElementById("curStart"),res=document.getElementById("jobRes"),yrs=document.getElementById("yrs");
+var LABEL=["1년 미만","1년 이상 3년 미만","3년 이상 5년 미만","5년 이상 10년 미만","10년 이상"];
+function d(v){if(!v)return null;var p=v.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2])}
+function plus3y(t){var x=new Date(t);x.setUTCFullYear(x.getUTCFullYear()+3);return x.getTime()}
+function ymd(st,en){var A=new Date(st),B=new Date(en+DAY);var y=B.getUTCFullYear()-A.getUTCFullYear(),m=B.getUTCMonth()-A.getUTCMonth(),dd=B.getUTCDate()-A.getUTCDate();if(dd<0){m--;dd+=new Date(Date.UTC(B.getUTCFullYear(),B.getUTCMonth(),0)).getUTCDate()}if(m<0){y--;m+=12}return{y:y,m:m,d:dd}}
+function add3(a,b){var d=a.d+b.d,m=a.m+b.m+Math.floor(d/30),y=a.y+b.y;d%=30;y+=Math.floor(m/12);m%=12;return{y:y,m:m,d:d}}
+function txt(o){return o.y+"년 "+o.m+"개월 "+o.d+"일"}
+function n(v){return v.toLocaleString("ko-KR")}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function row(v){
+  v=v||{};var el=document.createElement("div");el.className="job";
+  el.innerHTML='<div class="t"><span class="nm"></span><button type="button" class="btn del">삭제</button></div><label>입사일<input type="date" class="ps"></label><label>퇴사일<input type="date" class="pe"></label><label class="ck"><input type="checkbox" class="pu">이 회사 퇴사 때 실업급여를 받았음</label>';
+  el.querySelector(".ps").value=v.s||"";el.querySelector(".pe").value=v.e||"";el.querySelector(".pu").checked=!!v.u;
+  box.appendChild(el);
+}
+function names(){box.querySelectorAll(".nm").forEach(function(n,i){n.textContent="이전 회사 "+(i+1)})}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({c:cur.value,p:[].map.call(box.children,function(r){return{s:r.querySelector(".ps").value,e:r.querySelector(".pe").value,u:r.querySelector(".pu").checked}})}))}catch(e){}
+}
+function compute(){
+  names();save();
+  END=d(document.getElementById("quit").value)||Date.UTC(2026,11,31);
+  var cs=d(cur.value);
+  if(cs==null){res.innerHTML="";return}
+  var list=[].map.call(box.children,function(r,i){return{n:"이전 회사 "+(i+1),s:d(r.querySelector(".ps").value),e:d(r.querySelector(".pe").value),u:r.querySelector(".pu").checked}});
+  var curDays=Math.round((END-cs)/DAY)+1,total=curDays,sum=ymd(cs,END),lastStart=cs,broken=false;
+  var out=[{n:"지금 회사",days:curDays,p:sum,ok:true,why:"포함"}];
+  list.filter(function(x){return x.s!=null&&x.e!=null}).sort(function(a,b){return b.e-a.e}).forEach(function(x){
+    var days=Math.round((x.e-x.s)/DAY)+1,ok=false,why,pp=x.e>=x.s?ymd(x.s,x.e):{y:0,m:0,d:0};
+    if(x.e<x.s)why="날짜를 확인하세요";
+    else if(x.e>=lastStart)why="다른 회사와 기간이 겹칩니다";
+    else if(broken)why="앞에서 끊겨 제외";
+    else if(x.u){why="실업급여를 받아 제외";broken=true}
+    else if(lastStart>plus3y(x.e+DAY)){why="공백 3년 초과로 제외";broken=true}
+    else{ok=true;why="포함";total+=days;sum=add3(sum,pp);lastStart=x.s}
+    out.push({n:x.n,days:Math.max(days,0),p:pp,ok:ok,why:why});
+  });
+  var y=sum.y,b=y<1?0:y<3?1:y<5?2:y<10?3:4,T=[1,3,5,10][b];
+  var h='<table><tr><th>회사</th><th>기간</th><th>반영</th></tr>';
+  out.forEach(function(o){h+='<tr><td>'+o.n+'</td><td>'+txt(o.p)+'<br><small>'+n(o.days)+'일</small></td><td class="'+(o.ok?"ok":"no")+'">'+o.why+'</td></tr>'});
+  h+='</table><div class="total">합산 '+txt(sum)+' (총 '+n(total)+'일) → '+LABEL[b]+'</div>';
+  if(T){var need=T*360-(sum.y*360+sum.m*30+sum.d);h+='<p class="note">'+T+'년까지 <b>'+need+'일 부족</b>합니다. 마지막 근무일이 '+iso(END+need*DAY)+' 이후여야 다음 구간이 됩니다.</p>'}
+  res.innerHTML=h;
+  if(yrs.value!==String(b)){yrs.value=String(b);yrs.dispatchEvent(new Event("change"))}
+}
+document.getElementById("addJob").addEventListener("click",function(){row();compute()});
+box.addEventListener("click",function(e){if(e.target.classList.contains("del")){e.target.closest(".job").remove();compute()}});
+box.addEventListener("input",compute);box.addEventListener("change",compute);
+cur.addEventListener("input",compute);cur.addEventListener("change",compute);
+document.getElementById("quit").addEventListener("change",compute);
+try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o){cur.value=o.c||"";(o.p||[]).forEach(row)}}catch(e){}
+compute();
+})();
+</script>
+<script>
+(function(){
+var secs=[].slice.call(document.querySelectorAll(".tab")),links=[].slice.call(document.querySelectorAll(".tabs a"));
+function show(){var h=location.hash.slice(1);if(!document.getElementById(h)||!/^t-/.test(h))h="t-home";
+  secs.forEach(function(s){s.hidden=s.id!==h});links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+  var on=document.querySelector(".tabs a.on"),nav=on&&on.parentNode;
+  if(on){var l=on.offsetLeft,r=l+on.offsetWidth;if(r>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=r-nav.clientWidth+8;else if(l<nav.scrollLeft)nav.scrollLeft=Math.max(0,l-8)}}
+window.addEventListener("hashchange",function(){show();window.scrollTo(0,0)});show();
+
+setTimeout(function(){window.scrollTo(0,0)},0);
+})();
+</script>
+<script>
+(function(){
+var HOL=window.UB_HOL||[];
+var q=document.getElementById("quit"),day=document.getElementById("day"),job=document.getElementById("job");
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function md(d){return (d.getMonth()+1)+"/"+d.getDate()}
+function wd(d){return "일월화수목금토"[d.getDay()]}
+function off(d){return d.getDay()===0||d.getDay()===6||HOL.indexOf(iso(d))>=0}
+function man(n){return "약 "+Math.floor(n/10000).toLocaleString("ko-KR")+"만 원"}
+function apply(user){
+  var v=(q.value||"2026-12-31").split("-"),Q=new Date(+v[0],+v[1]-1,+v[2]);if(isNaN(Q))Q=new Date(2026,11,31);
+  var y27=Q.getFullYear()>=2027,daily=y27?68480:68100,nx=add(Q,1),f=nx;while(off(f))f=add(f,1);
+  var E=new Date(Q.getFullYear()+1,Q.getMonth(),Q.getDate());
+  var t=new Date(),dd=Math.round((Q-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+  var V={quitMD:md(Q),quitIso:iso(Q),nextMD:md(nx),firstMD:md(f),firstLong:(f.getMonth()+1)+"월 "+f.getDate()+"일("+wd(f)+")",
+    qYear:Q.getFullYear(),daily:daily.toLocaleString("ko-KR")+"원",dailyLbl:y27?"하루 (예상)":"하루 (상한액)",
+    month:man(daily*30),four:man(daily*28),endLong:E.getFullYear()+"년 "+(E.getMonth()+1)+"월 "+E.getDate()+"일"};
+  document.querySelectorAll("[data-k]").forEach(function(e){e.textContent=V[e.getAttribute("data-k")]});
+  var mar=Q>=new Date(2027,2,1);var S={y27:y27,y26:!y27,mar:mar,early:!mar,moved:iso(Q)!=="2026-12-31"};
+  document.querySelectorAll("[data-show]").forEach(function(e){e.hidden=!S[e.getAttribute("data-show")]});
+  var de=document.getElementById("dday");if(de)de.textContent=dd>0?"D-"+dd:(dd===0?"D-Day":"퇴사 후 "+(-dd)+"일");
+  day.min=job.min=iso(nx);day.max=job.max=iso(E);
+  if(user&&day){day.value=iso(f);day.dispatchEvent(new Event("change"))}
+}
+q.addEventListener("change",function(){apply(true)});
+apply(false);
+})();
+</script>
+<script>
+(function(){
+var U="https://www.work24.go.kr/hr/a/a/1100/trnnCrsInf.do?keyword=",q=document.getElementById("crsQ"),go=document.getElementById("crsGo"),box=document.getElementById("crsChips");
+if(!q)return;
+["도배","지게차","타일","인테리어","전기","용접","자동차정비","요리","바리스타","회계","파이썬","AI","클라우드"].forEach(function(k){var a=document.createElement("a");a.href=U+encodeURIComponent(k);a.target="_blank";a.rel="noopener";a.textContent=k;box.appendChild(a)});
+function set(){var v=q.value.trim();go.href=v?U+encodeURIComponent(v):U.split("?")[0]}
+q.addEventListener("input",set);
+q.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();set();go.click()}});
+})();
+</script>
+<script>
+(function(){
+var K="ub-check",box=document.getElementById("ck");if(!box)return;
+var s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+var ins=[].slice.call(box.querySelectorAll("input"));
+function upd(){
+  var req=ins.filter(function(i){var li=i.closest("li");return !li.hidden&&!li.hasAttribute("data-opt")}),done=req.filter(function(i){return i.checked}).length;
+  document.getElementById("ckBar").style.width=(req.length?done/req.length*100:0)+"%";
+  document.getElementById("ckTxt").textContent=done===req.length?"필수 항목을 모두 끝냈습니다":"필수 "+req.length+"개 중 "+done+"개 완료";
+}
+ins.forEach(function(i){i.checked=!!s[i.id];i.addEventListener("change",function(){s[i.id]=i.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}upd()})});
+document.getElementById("quit").addEventListener("change",upd);
+upd();
+})();
+</script>
+</body>
+</html>
